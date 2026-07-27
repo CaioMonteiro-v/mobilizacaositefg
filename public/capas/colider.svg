@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" fill="none">
+  <defs>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f5d0d6"/>
+      <stop offset="1" stop-color="#c5ddd2"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="240" fill="url(#c)"/>
+  <circle cx="520" cy="40" r="90" fill="#fff" opacity="0.12"/>
+  <circle cx="80" cy="200" r="70" fill="#fff" opacity="0.1"/>
+  <text x="36" y="150" font-family="Georgia, serif" font-size="48" fill="#3a2c2e" opacity="0.85">Colíder</text>
+</svg>
