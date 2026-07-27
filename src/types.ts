@@ -5,6 +5,7 @@ export interface Mobilizador {
   cidade: string
   totalCadastros: number
   ativo: boolean
+  foto?: string
 }
 
 export interface Cadastro {
@@ -57,6 +58,7 @@ export interface LiderancaMunicipal {
   papel: 'coordenador' | 'lideranca' | 'mobilizador'
   totalCadastros: number
   codigo?: string
+  foto: string
 }
 
 export interface MunicipioDetalhe {
@@ -65,6 +67,8 @@ export interface MunicipioDetalhe {
   lng: number
   regiao: string
   coordenadorGeral: string
+  coordenadorFoto: string
+  capa: string
   observacoes: string
   totalCadastros: number
   totalAtivos: number

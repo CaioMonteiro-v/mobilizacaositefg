@@ -5,6 +5,7 @@ import type {
   MunicipioDetalhe,
   SiteConfig,
 } from '../src/types.js'
+import { cityCover, personPhoto } from '../src/photos.js'
 
 export const siteConfig: SiteConfig = {
   brandName: 'Fabio Garcia',
@@ -37,11 +38,15 @@ export interface MunicipioPerfilSeed {
   cidade: string
   regiao: string
   coordenadorGeral: string
+  /** Caminho opcional em /public, ex.: /fotos/ogeda.jpg ou /capas/colider.jpg */
+  coordenadorFoto?: string
+  capa?: string
   observacoes: string
   liderancas: {
     nome: string
     ativo: boolean
     papel: 'coordenador' | 'lideranca' | 'mobilizador'
+    foto?: string
   }[]
 }
 
@@ -202,14 +207,36 @@ export const municipiosSeed: MunicipioPerfilSeed[] = [
     cidade: 'Colíder',
     regiao: 'Norte',
     coordenadorGeral: 'Ogeda',
+    coordenadorFoto: '/fotos/ogeda.svg',
+    capa: '/capas/colider.svg',
     observacoes:
       'Município sob coordenação geral de Ogeda, com acompanhamento próximo das lideranças locais.',
     liderancas: [
-      { nome: 'Ogeda', ativo: true, papel: 'coordenador' },
-      { nome: 'Márcia Oliveira', ativo: true, papel: 'lideranca' },
-      { nome: 'Kleber Souza', ativo: true, papel: 'mobilizador' },
-      { nome: 'Rosana Pacheco', ativo: false, papel: 'lideranca' },
-      { nome: 'Edson Vieira', ativo: false, papel: 'mobilizador' },
+      { nome: 'Ogeda', ativo: true, papel: 'coordenador', foto: '/fotos/ogeda.svg' },
+      {
+        nome: 'Márcia Oliveira',
+        ativo: true,
+        papel: 'lideranca',
+        foto: '/fotos/marcia-oliveira.svg',
+      },
+      {
+        nome: 'Kleber Souza',
+        ativo: true,
+        papel: 'mobilizador',
+        foto: '/fotos/kleber-souza.svg',
+      },
+      {
+        nome: 'Rosana Pacheco',
+        ativo: false,
+        papel: 'lideranca',
+        foto: '/fotos/rosana-pacheco.svg',
+      },
+      {
+        nome: 'Edson Vieira',
+        ativo: false,
+        papel: 'mobilizador',
+        foto: '/fotos/edson-vieira.svg',
+      },
     ],
   },
 ]
@@ -415,6 +442,12 @@ export function buildMunicipioDetalhe(
       .map((m) => [m.nome, m.codigo] as const),
   )
 
+  const fotoByName = new Map(
+    mobilizadores
+      .filter((m) => m.cidade.toLowerCase() === cidade.toLowerCase())
+      .map((m) => [m.nome, m.foto] as const),
+  )
+
   const liderancas = perfil.liderancas.map((l) => ({
     nome: l.nome,
     ativo: l.ativo,
@@ -424,6 +457,7 @@ export function buildMunicipioDetalhe(
       mobilizadores.find((m) => m.nome === l.nome)?.totalCadastros ??
       0,
     codigo: codigoByName.get(l.nome),
+    foto: personPhoto(l.nome, l.foto || fotoByName.get(l.nome)),
   }))
 
   // Inclui mobilizadores do banco que ainda não estão no perfil
@@ -436,6 +470,7 @@ export function buildMunicipioDetalhe(
       papel: 'mobilizador',
       totalCadastros: m.totalCadastros,
       codigo: m.codigo,
+      foto: personPhoto(m.nome, m.foto),
     })
   }
 
@@ -444,12 +479,20 @@ export function buildMunicipioDetalhe(
     return b.totalCadastros - a.totalCadastros
   })
 
+  const coordenadorFoto = personPhoto(
+    perfil.coordenadorGeral,
+    perfil.coordenadorFoto ||
+      liderancas.find((l) => l.nome === perfil.coordenadorGeral)?.foto,
+  )
+
   return {
     cidade: perfil.cidade,
     lat: coords.lat,
     lng: coords.lng,
     regiao: perfil.regiao,
     coordenadorGeral: perfil.coordenadorGeral,
+    coordenadorFoto,
+    capa: cityCover(perfil.cidade, perfil.capa),
     observacoes: perfil.observacoes,
     totalCadastros,
     totalAtivos: liderancas.filter((l) => l.ativo).length,

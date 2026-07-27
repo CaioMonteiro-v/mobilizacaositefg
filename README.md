@@ -34,7 +34,13 @@ WhatsApp oficial: `https://bit.ly/FalaFabio` (em `server/seed.ts` → `siteConfi
 
 Os dados ficam em `server/data/db.json` (criado automaticamente na primeira execução).
 
-Clique em um município no mapa para ver coordenador geral, lideranças ativas e inativas.
+## Fotos das lideranças
+
+Ao clicar em um município no mapa, o painel mostra capa, foto do coordenador e fotos das lideranças.
+
+- Coloque fotos reais em `public/fotos/` (ex.: `ogeda.jpg`) e capas em `public/capas/`
+- Referencie no perfil em `server/seed.ts` (`coordenadorFoto`, `capa`, `liderancas[].foto`)
+- Sem foto customizada, o sistema gera um avatar ilustrado estável pelo nome
 
 ## Design
 

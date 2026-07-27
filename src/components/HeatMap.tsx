@@ -40,6 +40,11 @@ export function HeatMap({ raw, points, center, zoom }: HeatMapProps) {
     try {
       const detalhe = await api.municipio(cidade)
       setSelected(detalhe)
+      requestAnimationFrame(() => {
+        document
+          .getElementById('municipio-detalhe')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      })
     } catch (err) {
       setError(
         err instanceof Error ? err.message : 'Não foi possível carregar o município',
@@ -149,10 +154,11 @@ export function HeatMap({ raw, points, center, zoom }: HeatMapProps) {
           <MunicipioPanel detalhe={selected} onClose={() => setSelected(null)} />
         ) : (
           <div className="municipio-panel panel municipio-panel--placeholder">
-            <h3>Detalhes do município</h3>
+            <h3>Perfil do município</h3>
             <p>
-              Selecione um ponto no mapa ou um município abaixo para ver o
-              coordenador geral, lideranças ativas e inativas.
+              Clique em um ponto do mapa de calor para ver a capa da cidade, a
+              foto do coordenador geral e as lideranças ativas e inativas —
+              como em Colíder com o coordenador Ogeda.
             </p>
             {loadingCity && (
               <p className="hint">Carregando {loadingCity}…</p>
