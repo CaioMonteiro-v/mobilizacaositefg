@@ -4,6 +4,7 @@ import type {
   Evento,
   HeatPoint,
   Mobilizador,
+  MunicipioDetalhe,
   SiteConfig,
 } from './types'
 
@@ -32,6 +33,9 @@ export const api = {
   mobilizadores: () => request<Mobilizador[]>('/api/mobilizadores'),
   mobilizadorByCodigo: (codigo: string) =>
     request<Mobilizador>(`/api/mobilizadores/${codigo}`),
+  municipio: (cidade: string) =>
+    request<MunicipioDetalhe>(`/api/municipios/${encodeURIComponent(cidade)}`),
+  municipios: () => request<MunicipioDetalhe[]>('/api/municipios'),
   criarMobilizador: (payload: {
     nome: string
     cidade?: string
@@ -62,9 +66,16 @@ export const api = {
   cidades: () => request<string[]>('/api/cidades'),
 }
 
-export function whatsappUrl(phone: string, message: string) {
-  const digits = phone.replace(/\D/g, '')
-  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`
+/** Aceita link curto (bit.ly) ou número; mensagem opcional só se for wa.me */
+export function whatsappUrl(linkOrPhone: string, message?: string) {
+  const value = linkOrPhone.trim()
+  if (/^https?:\/\//i.test(value) || value.includes('bit.ly') || value.includes('/')) {
+    const withProtocol = /^https?:\/\//i.test(value) ? value : `https://${value}`
+    return withProtocol
+  }
+  const digits = value.replace(/\D/g, '')
+  const base = `https://wa.me/${digits}`
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base
 }
 
 export function mobilizadorLink(codigo: string, origin = window.location.origin) {

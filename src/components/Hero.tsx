@@ -26,7 +26,7 @@ export function Hero({ config }: HeroProps) {
           </a>
           <a
             className="btn btn--whatsapp"
-            href={whatsappUrl(config.whatsappNumber, config.whatsappDefaultMessage)}
+            href={whatsappUrl(config.whatsappLink)}
             target="_blank"
             rel="noopener noreferrer"
           >

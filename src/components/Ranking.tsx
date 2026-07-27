@@ -17,7 +17,14 @@ export function Ranking({ items }: RankingProps) {
             {index + 1}
           </span>
           <div>
-            <div className="ranking-item__name">{item.nome}</div>
+            <div className="ranking-item__name">
+              {item.nome}{' '}
+              <span
+                className={`badge ${item.ativo ? 'badge--ativo' : 'badge--inativo'}`}
+              >
+                {item.ativo ? 'Ativo' : 'Inativo'}
+              </span>
+            </div>
             <div className="ranking-item__meta">
               {item.cidade} · código <code>{item.codigo}</code>
             </div>

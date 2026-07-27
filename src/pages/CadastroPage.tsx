@@ -6,7 +6,7 @@ import type { Mobilizador, SiteConfig } from '../types'
 const defaultConfig: SiteConfig = {
   brandName: 'Fabio Garcia',
   tagline: 'Mobilização Digital',
-  whatsappNumber: '5565999999999',
+  whatsappLink: 'https://bit.ly/FalaFabio',
   whatsappDefaultMessage:
     'Olá! Acabei de me cadastrar na mobilização digital do Fabio Garcia.',
 }
@@ -92,10 +92,7 @@ export function CadastroPage() {
               </Link>
               <a
                 className="btn btn--whatsapp"
-                href={whatsappUrl(
-                  config.whatsappNumber,
-                  config.whatsappDefaultMessage,
-                )}
+                href={whatsappUrl(config.whatsappLink)}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -174,10 +171,7 @@ export function CadastroPage() {
             >
               <a
                 className="btn btn--whatsapp"
-                href={whatsappUrl(
-                  config.whatsappNumber,
-                  `Olá! Acabei de me cadastrar pelo link de ${mobilizador?.nome}.`,
-                )}
+                href={whatsappUrl(config.whatsappLink)}
                 target="_blank"
                 rel="noopener noreferrer"
               >

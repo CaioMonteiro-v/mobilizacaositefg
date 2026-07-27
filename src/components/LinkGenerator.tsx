@@ -50,10 +50,6 @@ export function LinkGenerator({ config, cidades, onCreated }: LinkGeneratorProps
     setTimeout(() => setCopied(false), 2000)
   }
 
-  const shareMessage = created
-    ? `Olá! Sou ${created.nome}, mobilizador(a) da rede Fabio Garcia. Cadastre-se pelo meu link: ${link}`
-    : ''
-
   return (
     <div className="panel panel-pad">
       <form className="form-grid" onSubmit={handleSubmit}>
@@ -113,11 +109,11 @@ export function LinkGenerator({ config, cidades, onCreated }: LinkGeneratorProps
             </button>
             <a
               className="btn btn--whatsapp btn--sm"
-              href={whatsappUrl(config.whatsappNumber, shareMessage)}
+              href={whatsappUrl(config.whatsappLink)}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Enviar no WhatsApp
+              Abrir WhatsApp
             </a>
           </div>
         </div>

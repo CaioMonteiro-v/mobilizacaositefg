@@ -21,7 +21,7 @@ import { WhatsAppBand } from '../components/WhatsAppBand'
 const defaultConfig: SiteConfig = {
   brandName: 'Fabio Garcia',
   tagline: 'Mobilização Digital',
-  whatsappNumber: '5565999999999',
+  whatsappLink: 'https://bit.ly/FalaFabio',
   whatsappDefaultMessage:
     'Olá! Vim pelo site de Mobilização Digital do Fabio Garcia e gostaria de conversar.',
 }
@@ -126,8 +126,8 @@ export function HomePage() {
             <div className="section__head">
               <h2>Mapa de calor — Mato Grosso</h2>
               <p>
-                Visualize onde os cadastros de telefone se concentram. Quanto mais
-                intenso o tom, maior a mobilização naquela região.
+                Visualize onde os cadastros se concentram. Clique em um município
+                para ver o coordenador geral, lideranças ativas e inativas.
               </p>
             </div>
             {heat && (

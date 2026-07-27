@@ -432,7 +432,14 @@ p {
   padding: 0.35rem 0.75rem;
   font-size: 0.82rem;
   border: 1px solid transparent;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.city-chip:hover {
+  border-color: var(--rose-300);
+  transform: translateY(-1px);
 }
 
 .city-chip--hot {
@@ -440,6 +447,200 @@ p {
   border-color: var(--rose-300);
   color: var(--ink);
   font-weight: 700;
+}
+
+.city-chip--selected {
+  border-color: var(--sage-400);
+  box-shadow: 0 0 0 3px rgba(127, 173, 154, 0.25);
+}
+
+/* ——— Município detalhe ——— */
+.map-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+@media (max-width: 960px) {
+  .map-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.municipio-panel {
+  padding: 1.25rem 1.35rem;
+  animation: riseIn 0.45s ease both;
+  max-height: min(62vh, 520px);
+  overflow: auto;
+}
+
+.municipio-panel--placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--ink-soft);
+  background: linear-gradient(160deg, rgba(253, 236, 239, 0.55), rgba(227, 240, 234, 0.55));
+}
+
+.municipio-panel--placeholder h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+}
+
+.municipio-panel__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.municipio-panel__head h3 {
+  font-size: 1.7rem;
+  line-height: 1.1;
+}
+
+.municipio-panel__eyebrow {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--rose-500);
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.municipio-panel__coords {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.municipio-panel__coords .label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.15rem;
+}
+
+.municipio-panel__coords strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--ink);
+}
+
+.municipio-panel__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.municipio-panel__stats > div {
+  text-align: center;
+  padding: 0.55rem 0.35rem;
+  border-radius: 0.85rem;
+  background: var(--sage-50);
+  border: 1px solid var(--line);
+}
+
+.municipio-panel__stats strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--rose-500);
+  line-height: 1;
+}
+
+.municipio-panel__stats span {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.municipio-panel__note {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.lideranca-block {
+  margin-top: 0.85rem;
+}
+
+.lideranca-block h4 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+}
+
+.lideranca-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.lideranca-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 252, 251, 0.9);
+}
+
+.lideranca-list__name {
+  display: block;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.lideranca-list__papel {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.lideranca-list__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.badge--ativo {
+  background: var(--sage-100);
+  color: var(--sage-500);
+}
+
+.badge--inativo {
+  background: var(--rose-100);
+  color: var(--rose-500);
+}
+
+.ranking-item__name .badge {
+  margin-left: 0.35rem;
 }
 
 /* ——— Ranking ——— */

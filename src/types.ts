@@ -4,6 +4,7 @@ export interface Mobilizador {
   codigo: string
   cidade: string
   totalCadastros: number
+  ativo: boolean
 }
 
 export interface Cadastro {
@@ -43,8 +44,30 @@ export interface DashboardStats {
 }
 
 export interface SiteConfig {
-  whatsappNumber: string
+  /** Link curto ou URL completa do WhatsApp (ex.: https://bit.ly/FalaFabio) */
+  whatsappLink: string
   whatsappDefaultMessage: string
   brandName: string
   tagline: string
+}
+
+export interface LiderancaMunicipal {
+  nome: string
+  ativo: boolean
+  papel: 'coordenador' | 'lideranca' | 'mobilizador'
+  totalCadastros: number
+  codigo?: string
+}
+
+export interface MunicipioDetalhe {
+  cidade: string
+  lat: number
+  lng: number
+  regiao: string
+  coordenadorGeral: string
+  observacoes: string
+  totalCadastros: number
+  totalAtivos: number
+  totalInativos: number
+  liderancas: LiderancaMunicipal[]
 }

@@ -7,9 +7,11 @@ import { v4 as uuidv4 } from 'uuid'
 import type { Cadastro, Evento, HeatPoint, Mobilizador } from '../src/types.js'
 import {
   buildCadastrosSeed,
+  buildMunicipioDetalhe,
   cidadesMT,
   eventosSeed,
   mobilizadoresSeed,
+  municipiosSeed,
   siteConfig,
 } from './seed.js'
 
@@ -99,8 +101,27 @@ app.get('/api/stats', (_req, res) => {
 
 app.get('/api/heatmap', (_req, res) => {
   const db = ensureDb()
+  const fromCadastros = heatPoints(db.cadastros)
+  const byCity = new Map(fromCadastros.map((p) => [p.cidade, p]))
+
+  // Garante todos os municípios do perfil no mapa (mesmo com 0 cadastros)
+  for (const perfil of municipiosSeed) {
+    if (byCity.has(perfil.cidade)) continue
+    const coords = cidadesMT[perfil.cidade]
+    if (!coords) continue
+    byCity.set(perfil.cidade, {
+      cidade: perfil.cidade,
+      lat: coords.lat,
+      lng: coords.lng,
+      total: 0,
+      intensity: 0.15,
+    })
+  }
+
+  const points = Array.from(byCity.values()).sort((a, b) => b.total - a.total)
+
   res.json({
-    points: heatPoints(db.cadastros),
+    points,
     raw: db.cadastros.map((c) => ({
       lat: c.lat,
       lng: c.lng,
@@ -112,6 +133,28 @@ app.get('/api/heatmap', (_req, res) => {
       zoom: 6,
     },
   })
+})
+
+app.get('/api/municipios', (_req, res) => {
+  const db = ensureDb()
+  recomputeTotals(db)
+  const list = municipiosSeed
+    .map((m) => buildMunicipioDetalhe(m.cidade, db.cadastros, db.mobilizadores))
+    .filter(Boolean)
+    .sort((a, b) => (b?.totalCadastros || 0) - (a?.totalCadastros || 0))
+  res.json(list)
+})
+
+app.get('/api/municipios/:cidade', (req, res) => {
+  const db = ensureDb()
+  recomputeTotals(db)
+  const cidade = decodeURIComponent(req.params.cidade)
+  const detalhe = buildMunicipioDetalhe(cidade, db.cadastros, db.mobilizadores)
+  if (!detalhe) {
+    res.status(404).json({ error: 'Município não encontrado' })
+    return
+  }
+  res.json(detalhe)
 })
 
 app.get('/api/ranking', (_req, res) => {
@@ -174,6 +217,7 @@ app.post('/api/mobilizadores', (req, res) => {
     codigo: slug,
     cidade: cidadeFinal,
     totalCadastros: 0,
+    ativo: true,
   }
 
   db.mobilizadores.push(novo)

@@ -29,7 +29,7 @@ export function Header({ config }: HeaderProps) {
         <div className="header-actions">
           <a
             className="btn btn--whatsapp btn--sm"
-            href={whatsappUrl(config.whatsappNumber, config.whatsappDefaultMessage)}
+            href={whatsappUrl(config.whatsappLink)}
             target="_blank"
             rel="noopener noreferrer"
           >

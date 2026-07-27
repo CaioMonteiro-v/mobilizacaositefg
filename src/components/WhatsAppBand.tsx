@@ -13,13 +13,13 @@ export function WhatsAppBand({ config }: WhatsAppBandProps) {
           <h2 id="whats-title">Conectados pelo WhatsApp</h2>
           <p>
             Tire dúvidas, receba orientações e compartilhe links de cadastro
-            diretamente com a equipe de mobilização. Estamos a uma mensagem de
-            distância.
+            diretamente com a equipe. Acesse pelo nosso canal:{' '}
+            <strong>bit.ly/FalaFabio</strong>
           </p>
         </div>
         <a
           className="btn btn--whatsapp"
-          href={whatsappUrl(config.whatsappNumber, config.whatsappDefaultMessage)}
+          href={whatsappUrl(config.whatsappLink)}
           target="_blank"
           rel="noopener noreferrer"
         >

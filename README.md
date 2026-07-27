@@ -30,9 +30,11 @@ npm start
 
 ## Configuração
 
-Edite o WhatsApp e textos em `server/seed.ts` (`siteConfig.whatsappNumber`).
+WhatsApp oficial: `https://bit.ly/FalaFabio` (em `server/seed.ts` → `siteConfig.whatsappLink`).
 
 Os dados ficam em `server/data/db.json` (criado automaticamente na primeira execução).
+
+Clique em um município no mapa para ver coordenador geral, lideranças ativas e inativas.
 
 ## Design
 
